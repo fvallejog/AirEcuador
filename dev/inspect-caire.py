@@ -15,7 +15,7 @@ def read(url):
 
 page = read(urllib.parse.urljoin(base, "datosMete"))
 scripts = re.findall(r'<script[^>]+src=["\x27]([^"\x27]+)', page)
-pending = [urllib.parse.urljoin(base, url) for url in scripts]
+pending = [urllib.parse.urljoin(base, url) for url in scripts if "/assets/index-" in url]
 seen = set()
 while pending and len(seen) < 15:
     url = pending.pop(0)
@@ -29,4 +29,5 @@ while pending and len(seen) < 15:
     imports = re.findall(r'["\x27]([^"\x27]+[.]js)["\x27]', source)
     for name in imports:
         if any(word in name.lower() for word in ("mete", "automatica", "datos")):
-            pending.append(urllib.parse.urljoin(url, name))
+            parent = base if name.startswith("assets/") else url
+            pending.append(urllib.parse.urljoin(parent, name))
