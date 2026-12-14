@@ -2,7 +2,7 @@ name: R-CMD-check
 
 on:
   push:
-    branches: [main, feat/cuenca-cran]
+    branches: [main, feat/cuenca-cran, feat/mapa-ciudades]
   pull_request:
     branches: [main]
   workflow_dispatch:
