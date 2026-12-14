@@ -44,6 +44,7 @@
 #'   the response format changes or no records are found. CAIRE reports quality
 #'   counts for the hourly output stage.
 #' @details Requests are divided into intervals of at most seven days.
+#'   CAIRE meteorological requests use one-day intervals.
 #'   The UDA reader parses concentration records from the chart service.
 #'   The CAIRE reader parses JSON observations from the public CAIRE portal
 #'   <https://caire.emov.gob.ec/datosAutomaticas> and

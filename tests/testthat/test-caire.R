@@ -5,6 +5,29 @@ caire_json <- function(estacion, parametro, fecha, valor, unidad = "UG_M3") {
                    auto_unbox = TRUE, na = "null")
 }
 
+test_that("CAIRE retries a certificate-chain failure with verified CA certificates", {
+  llamadas <- 0L
+  local_mocked_bindings(POST = function(url, ..., body, encode) {
+    llamadas <<- llamadas + 1L
+    if (llamadas == 1L) {
+      stop(structure(list(message = "missing issuer", call = NULL),
+                      class = c("curl_error_peer_failed_verification",
+                                "curl_error", "error", "condition")))
+    }
+    opciones <- lapply(list(...), function(x) x$options)
+    configuracion <- Filter(function(x) !is.null(x$cainfo), opciones)[[1L]]
+    expect_true(file.exists(configuracion$cainfo))
+    expect_null(configuracion$ssl_verifypeer)
+    expect_null(configuracion$ssl_verifyhost)
+    structure(list(url = url, status_code = 200L,
+                   headers = list("content-type" = "application/json"),
+                   content = charToRaw('{"demasiadosDatos":false,"datos":[]}')),
+              class = "response")
+  }, .package = "httr")
+  expect_equal(.solicitar_caire(list()), '{"demasiadosDatos":false,"datos":[]}')
+  expect_equal(llamadas, 2L)
+})
+
 test_that("CAIRE sends the captured JSON fields and aligns available stations", {
   llamadas <- list()
   local_mocked_bindings(POST = function(url, ..., body, encode) {
@@ -107,4 +130,19 @@ test_that("empty CAIRE data and a failed chunk are reported separately", {
     "HTTP 503"
   )
   expect_equal(nrow(x), 0L)
+})
+
+test_that("CAIRE splits meteorological periods into complete local days", {
+  llamadas <- list()
+  local_mocked_bindings(.solicitar_caire = function(cuerpo) {
+    llamadas[[length(llamadas) + 1L]] <<- cuerpo
+    expect_equal(cuerpo$fechaFin - cuerpo$fechaInicio + 1, 86400000)
+    '{"demasiadosDatos":false,"datos":[]}'
+  })
+  expect_message(extraer_Cuenca_estacion(
+    "MUN", "2025-01-01", "2025-01-03", tipo = "meteo"
+  ), "cero observaciones")
+  expect_length(llamadas, 3L)
+  expect_equal(llamadas[[1L]]$fechaFin + 1, llamadas[[2L]]$fechaInicio)
+  expect_equal(llamadas[[2L]]$fechaFin + 1, llamadas[[3L]]$fechaInicio)
 })

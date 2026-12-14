@@ -107,3 +107,22 @@ combined without identifying the monitoring method:
 On 2026-10-28 direct access to the CAIRE website returned HTTP 503 from this
 environment, and the web retrieval service timed out. This is not evidence
 that the service is unavailable from the maintainer's connection.
+
+## Live validation on 2026-12-14
+
+All five UDA pollutants returned 168 hourly rows and finite observations.
+Quito returned HTTP 403 with a Radware response from the GitHub runner.
+CAIRE failed certificate verification because its issuer chain was incomplete.
+The leaf certificate identifies GlobalSign GCC R3 DV TLS CA 2020 as its issuer.
+The reader retries that verification error using the public GlobalSign root
+and intermediate certificates distributed in `inst/cacert/caire-globalsign.pem`.
+Hostname and peer verification remain enabled.
+
+The certificates were downloaded through HTTPS from GlobalSign on 2026-12-14.
+The intermediate verified against the system CA store. The root fingerprint
+matches the GlobalSign R3 certificate in the system CA store.
+
+- Intermediate source <https://secure.globalsign.com/cacert/gsgccr3dvtlsca2020.crt>
+- Root source <https://secure.globalsign.com/cacert/root-r3.crt>
+- Intermediate SHA-256 762538439509C411C437D3C567563E1378671281FC4A1464ADD031870843676E
+- Root SHA-256 CBB522D7B7F127AD6A0113865BDF1CD4102E7D0759AF635A7CF4720DC963C53B

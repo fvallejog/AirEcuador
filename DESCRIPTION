@@ -1,7 +1,7 @@
 Package: AirEcuador
 Type: Package
 Title: Import Air Quality and Meteorological Data from Ecuador
-Version: 0.3.0.9001
+Version: 0.3.1
 Authors@R: person("Fidel", "Vallejo", email = "fidel.vallejo@unach.edu.ec", role = c("aut", "cre"))
 Description: Import air quality and meteorological observations from Quito's
     Environment Secretariat <https://datosambiente.quito.gob.ec/> and Cuenca's
@@ -19,7 +19,7 @@ URL: https://github.com/fvallejog/AirEcuador
 BugReports: https://github.com/fvallejog/AirEcuador/issues
 Depends: R (>= 4.0.0)
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.1
+RoxygenNote: 7.3.2
 Imports:
     archive,
     httr,

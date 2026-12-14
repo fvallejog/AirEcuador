@@ -66,7 +66,7 @@ comprobar("CAIRE-PM25", extraer_Cuenca_variable, "PM2.5",
 comprobar("CAIRE-EIE", extraer_Cuenca_estacion, "EIE",
            "2026-11-04", "2026-11-10", columnas = c("CO", "SO2"))
 comprobar("CAIRE-meteo-MUN", extraer_Cuenca_estacion, "MUN",
-           "2026-11-04", "2026-11-10", tipo = "meteo",
+           "2026-11-09", "2026-11-09", tipo = "meteo",
            columnas = c("RS", "LLU", "VEL", "DIR"))
 
 resumen <- do.call(rbind, resultados)

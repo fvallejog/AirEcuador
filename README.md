@@ -3,14 +3,14 @@
 AirEcuador imports air quality and meteorological observations from Quito
 and Cuenca, Ecuador, into R.
 
-This is development version 0.3.0.9001. The initial 0.3.0 CRAN upload is
-awaiting maintainer confirmation while the updated Cuenca reader is tested.
+Version 0.3.1 includes the EMOV CAIRE stations in Cuenca, meteorological
+queries, station maps and quality-control summaries.
 
 ## Installation
 
 ```r
 install.packages("remotes")
-remotes::install_github("fvallejog/AirEcuador@feat/mapa-ciudades")
+remotes::install_github("fvallejog/AirEcuador")
 library(AirEcuador)
 ```
 
@@ -232,7 +232,7 @@ Separate live checks can be run explicitly by the maintainer:
 ```sh
 Rscript dev/validate-live.R
 R CMD build .
-R CMD check --as-cran AirEcuador_0.3.0.9001.tar.gz
+R CMD check --as-cran AirEcuador_0.3.1.tar.gz
 ```
 
 Checks on Linux, Windows, macOS and R-devel are configured in GitHub Actions.

@@ -21,11 +21,21 @@
 
 .solicitar_caire <- function(cuerpo) {
   json <- jsonlite::toJSON(cuerpo, auto_unbox = TRUE, null = "null", digits = NA)
-  respuesta <- httr::POST(
-    "https://caire.emov.gob.ec/datos/datos/consulta",
-    httr::content_type_json(), httr::accept_json(), httr::timeout(60),
-    body = charToRaw(enc2utf8(json)), encode = "raw"
-  )
+  consultar <- function(...) {
+    httr::POST(
+      "https://caire.emov.gob.ec/datos/datos/consulta",
+      httr::content_type_json(), httr::accept_json(), httr::timeout(180), ...,
+      body = charToRaw(enc2utf8(json)), encode = "raw"
+    )
+  }
+  respuesta <- tryCatch(consultar(), error = function(e) {
+    if (!inherits(e, c("curl_error_peer_failed_verification", "curl_error_ssl_cacert"))) {
+      stop(e)
+    }
+    cadena <- system.file("cacert", "caire-globalsign.pem",
+                           package = "AirEcuador", mustWork = TRUE)
+    consultar(httr::config(cainfo = cadena))
+  })
   httr::stop_for_status(respuesta)
   httr::content(respuesta, "text", encoding = "UTF-8")
 }
@@ -86,10 +96,12 @@
       }),
       tipoPromedio = 2L
     )
-    inicios <- seq(periodo$inicio, periodo$fin, by = 7L)
+    dias <- if (any(variables %in% .parametros_caire$variable[
+      .parametros_caire$tipo == "meteo"])) 1L else 7L
+    inicios <- seq(periodo$inicio, periodo$fin, by = dias)
     partes <- vector("list", length(inicios))
     for (i in seq_along(inicios)) {
-      tramo <- list(inicio = inicios[i], fin = min(inicios[i] + 6L, periodo$fin))
+      tramo <- list(inicio = inicios[i], fin = min(inicios[i] + dias - 1L, periodo$fin))
       limites <- as.numeric(.limites(tramo, .tz_caire)) * 1000
       cuerpo$fechaInicio <- limites[1L]
       cuerpo$fechaFin <- limites[2L] - 1
