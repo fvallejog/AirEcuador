@@ -7,6 +7,33 @@ Cuenca, Ecuador, into R.
 Version 0.3.1 provides Quito imports, Cuenca UDA pollutant observations,
 station maps and per-series quality-control summaries.
 
+## Data providers and acknowledgements
+
+The observations accessed through AirEcuador are produced and published by
+the original monitoring institutions. Their technical, field and research
+teams are gratefully acknowledged for station operation, instrument
+calibration and maintenance, data validation and public access.
+
+- **Quito** — Air quality and meteorological records are provided by the
+  [Secretaría de Ambiente, Municipio del Distrito Metropolitano de Quito](https://datosambiente.quito.gob.ec/),
+  through the Red Metropolitana de Monitoreo Atmosférico de Quito (REMMAQ).
+  The network is described in this
+  [official municipal publication](https://www.quitoinforma.gob.ec/2018/12/26/9-estaciones-de-la-red-de-monitoreo-de-quito/).
+- **Cuenca (UDA)** — Pollutant observations from the Universidad del Azuay
+  station are provided through
+  [IERSE–Universidad del Azuay](https://ierse.uazuay.edu.ec/aire/).
+  Project responsibility is credited in the official portal to
+  **Chester Sellers, Diego Pacheco and Alexandra Cabrera**.
+
+Access to the records and their documented processing in R are provided by
+AirEcuador, including the screening and hourly aggregation described below.
+Credit for the measurements is assigned to the original providers.
+
+In publications and other uses of these records, the original provider and
+portal should be cited, and the station, variables, observation period and
+access date should be reported. AirEcuador should be cited for the software
+used to retrieve and process the observations.
+
 ## Installation
 
 ```r
@@ -28,7 +55,7 @@ been installed.
 
 | City | Provider and station coverage | Variables | Returned resolution |
 | --- | --- | --- | --- |
-| Quito | [Secretaria de Ambiente](https://datosambiente.quito.gob.ec/); stations reported in each archive | CO, NO2, O3, PM10, PM2.5, SO2, LLU, DIR, HUM, IUV, PRE, RS, TMP, VEL | Original hourly observations |
+| Quito | [Secretaría de Ambiente / REMMAQ](https://datosambiente.quito.gob.ec/); stations reported in each archive | CO, NO2, O3, PM10, PM2.5, SO2, LLU, DIR, HUM, IUV, PRE, RS, TMP, VEL | Original hourly observations |
 | Cuenca | [IERSE, Universidad del Azuay](https://ierse.uazuay.edu.ec/aire/); UDA station | CO, NO2, O3, PM2.5, SO2 | Original timestamps or hourly means |
 
 The municipal air-quality catalogue links to the IERSE service for
