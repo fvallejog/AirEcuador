@@ -94,6 +94,13 @@ jobs:
         env:
           AIRECUADOR_VALIDATION_DIR: ${{ runner.temp }}/AirEcuador-downloads
         run: Rscript dev/validate-downloads.R
+      - name: Diagnose provider access
+        if: failure()
+        run: |
+          curl -sS -D - --max-time 20 -A 'AirEcuador' https://datosambiente.quito.gob.ec/datos/CO.rar -o /tmp/quito-response
+          head -c 600 /tmp/quito-response
+          openssl s_client -connect caire.emov.gob.ec:443 -servername caire.emov.gob.ec -showcerts </dev/null 2>/tmp/caire-tls | openssl x509 -noout -issuer -subject -ext authorityInfoAccess
+          cat /tmp/caire-tls
       - uses: actions/upload-artifact@v4
         if: always()
         with:
