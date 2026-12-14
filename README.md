@@ -10,7 +10,10 @@ queries, station maps and quality-control summaries.
 
 ```r
 install.packages("remotes")
-remotes::install_github("fvallejog/AirEcuador")
+remotes::install_url(
+  "https://github.com/fvallejog/AirEcuador/archive/refs/heads/main.tar.gz",
+  upgrade = "never"
+)
 library(AirEcuador)
 ```
 
@@ -116,6 +119,12 @@ The meteorology reader uses `RS` for global radiation, `LLU` for precipitation,
 `VEL` for wind speed and `DIR` for wind direction. The CAIRE portal capture
 identified these parameters for MUN. The provider determines the coverage
 for each station and date.
+
+The live checks on 2026-12-14 confirmed 48 hours of Quito CO from the
+maintainer's Windows RStudio session and all five UDA pollutants, each with
+168 hourly rows, from GitHub. CAIRE air-quality and meteorological requests
+timed out from GitHub after 180 seconds. The maintainer's meteorological
+request also timed out. Current CAIRE availability remains under verification.
 
 ## Station maps
 
@@ -230,12 +239,14 @@ interpretation, units, hourly completeness and remote-service failures.
 Separate live checks can be run explicitly by the maintainer:
 
 ```sh
-Rscript dev/validate-live.R
+Rscript dev/validate-downloads.R
 R CMD build .
 R CMD check --as-cran AirEcuador_0.3.1.tar.gz
 ```
 
 Checks on Linux, Windows, macOS and R-devel are configured in GitHub Actions.
+The R-devel job checks the package's required dependencies and regression
+tests. Map rendering is checked with R release on Linux, Windows and macOS.
 The current results should be reviewed before submission. CRAN acceptance is
 determined by its maintainers.
 

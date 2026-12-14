@@ -23,6 +23,7 @@ jobs:
 
   live-downloads:
     name: Live Quito and Cuenca downloads
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

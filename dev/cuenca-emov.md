@@ -126,3 +126,11 @@ matches the GlobalSign R3 certificate in the system CA store.
 - Root source <https://secure.globalsign.com/cacert/root-r3.crt>
 - Intermediate SHA-256 762538439509C411C437D3C567563E1378671281FC4A1464ADD031870843676E
 - Root SHA-256 CBB522D7B7F127AD6A0113865BDF1CD4102E7D0759AF635A7CF4720DC963C53B
+
+With the GlobalSign chain, the three CAIRE requests reached the read stage
+but each timed out after 180 seconds with zero bytes, including a single-day
+meteorological request. The maintainer confirmed 48 Quito CO rows and eight
+stations in Windows RStudio. The same session timed out on CAIRE meteorology
+after 60 seconds. The core package checks pass with R release on Linux,
+Windows and macOS. R-devel checks the required dependencies, with maps covered
+by the R-release jobs, so optional geospatial dependencies can be tested there.

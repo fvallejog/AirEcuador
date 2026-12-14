@@ -39,9 +39,11 @@ jobs:
       - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
+          dependencies: '"hard"'
           extra-packages: |
             any::rcmdcheck
-            any::leaflet
+            any::testthat
+            ${{ matrix.config.r == 'release' && 'any::leaflet' || '' }}
           needs: check
       - uses: r-lib/actions/check-r-package@v2
         with:
