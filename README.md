@@ -3,8 +3,10 @@
 AirEcuador imports air quality and meteorological observations from Quito
 and Cuenca, Ecuador, into R.
 
-Version 0.3.1 includes the EMOV CAIRE stations in Cuenca, meteorological
-queries, station maps and quality-control summaries.
+Version 0.3.1 updates the Quito reader and Cuenca UDA support, station maps
+and quality-control summaries. Experimental CAIRE connectors are included
+for the three EMOV stations and meteorological queries. Their current live
+availability remains under verification.
 
 ## Installation
 
@@ -29,8 +31,8 @@ been installed.
 | --- | --- | --- | --- |
 | Quito | [Secretaria de Ambiente](https://datosambiente.quito.gob.ec/); stations reported in each archive | CO, NO2, O3, PM10, PM2.5, SO2, LLU, DIR, HUM, IUV, PRE, RS, TMP, VEL | Original hourly observations |
 | Cuenca | [IERSE, Universidad del Azuay](https://ierse.uazuay.edu.ec/aire/); UDA station | CO, NO2, O3, PM2.5, SO2 | Original timestamps or hourly means |
-| Cuenca | [EMOV CAIRE](https://caire.emov.gob.ec/datosAutomaticas), MUN, CCA and EIE stations | CO, NO2, PM10, PM2.5, SO2 | Provider-supplied hourly observations |
-| Cuenca | [EMOV CAIRE meteorology](https://caire.emov.gob.ec/datosMete) | RS, LLU, VEL, DIR | Provider-supplied hourly observations |
+| Cuenca | Experimental [EMOV CAIRE](https://caire.emov.gob.ec/datosAutomaticas) connectors, MUN, CCA and EIE stations | CO, NO2, PM10, PM2.5, SO2 | Hourly queries, live availability under verification |
+| Cuenca | Experimental [EMOV CAIRE meteorology](https://caire.emov.gob.ec/datosMete) connector | RS, LLU, VEL, DIR | Hourly queries, live availability under verification |
 
 The municipal air-quality catalogue links to the IERSE service for
 Universidad del Azuay. [Municipal catalogue](https://cuencaendatos.cuenca.gob.ec/dataset/calidad-del-aire).
@@ -92,7 +94,7 @@ minutes are required by the default threshold. Insufficiently covered and
 missing hours are returned as `NA`. No values are interpolated. Coverage is
 calculated before any optional percentile filter of the hourly means.
 
-## Cuenca EMOV stations
+## Experimental Cuenca EMOV connectors
 
 ```r
 pm25_caire <- extraer_Cuenca_variable(

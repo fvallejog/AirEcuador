@@ -45,6 +45,8 @@
 #'   counts for the hourly output stage.
 #' @details Requests are divided into intervals of at most seven days.
 #'   CAIRE meteorological requests use one-day intervals.
+#'   The CAIRE connectors are experimental. Live API queries timed out during
+#'   validation on 2026-12-14. Check for returned rows before using those data.
 #'   The UDA reader parses concentration records from the chart service.
 #'   The CAIRE reader parses JSON observations from the public CAIRE portal
 #'   <https://caire.emov.gob.ec/datosAutomaticas> and

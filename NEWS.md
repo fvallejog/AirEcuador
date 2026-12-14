@@ -1,13 +1,14 @@
 # AirEcuador 0.3.1
 
-* `extraer_Cuenca_variable(fuente = "CAIRE")` retrieves hourly observations
+* Experimental `extraer_Cuenca_variable(fuente = "CAIRE")` queries hourly observations
   from Centro Historico (MUN), Sector Parque Industrial (CCA) and Sector
   Control Sur (EIE). `extraer_Cuenca_estacion()` also accepts these station
   codes. Data availability varies by station, variable and dates.
-* CAIRE meteorological queries support radiation, precipitation and wind.
+* Experimental CAIRE meteorological queries support radiation, precipitation and wind.
   Use `tipo = "meteo"` to retrieve them for a CAIRE station.
 * CAIRE certificate-chain verification errors trigger a second request
   using the verified GlobalSign CA chain supplied with the package.
+  The CAIRE API timed out during live validation on 2026-12-14.
 * Meteorological requests to CAIRE use daily intervals and allow up to
   three minutes per response.
 * Quito downloads allow up to ten minutes per transfer and retry once after
