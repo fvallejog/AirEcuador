@@ -4,8 +4,16 @@ AirEcuador imports air quality and meteorological observations from Quito
 and air pollutant observations from the Universidad del Azuay station in
 Cuenca, Ecuador, into R.
 
-Version 0.3.1 provides Quito imports, Cuenca UDA pollutant observations,
-station maps and per-series quality-control summaries.
+**Version 0.3.1 · Last updated 2026-12-14**
+
+[Installation](#installation) · [Quito](#quito) ·
+[Cuenca UDA](#cuenca-ierse-station) · [Plots with openair](#plots-with-openair) ·
+[Station maps](#station-maps)
+
+![Hourly CO and wind speed at Belisario, Quito, January 2024](man/figures/quito-series.png)
+
+*Hourly observations from Secretaría de Ambiente / REMMAQ are shown for
+Belisario, Quito. The figure is generated with openair using the example below.*
 
 ## Data providers and acknowledgements
 
@@ -71,12 +79,12 @@ code. The full requested historical range is not guaranteed to be available.
 ```r
 co <- extraer_Quito_variable(
   "CO", fecha_inicio = "2024-01-01", fecha_fin = "2024-01-31",
-  percentil_limite = 0.999, tz = "America/Guayaquil"
+  tz = "America/Guayaquil"
 )
 
 chillos <- extraer_Quito_estacion(
-  "Los Chillos", year = 2024,
-  percentil_limite = 0.999, tz = "America/Guayaquil"
+  "Los Chillos", "2024-01-01", "2024-01-07",
+  tz = "America/Guayaquil"
 )
 
 attr(co, "unidades")
@@ -85,6 +93,10 @@ attr(co, "unidades")
 Original argument names and output column names are retained. All hours of the
 last requested date are included. Files are downloaded and extracted only to
 the session's temporary directory and are removed after processing.
+
+The `percentil_limite` argument can be omitted. The default P99.9 screen is
+applied automatically. Its configuration is explained under
+[quality filters](#quality-filters-and-unavailable-services).
 
 ## Cuenca IERSE station
 
@@ -118,9 +130,138 @@ minutes are required by the default threshold. Insufficiently covered and
 missing hours are returned as `NA`. No values are interpolated. Coverage is
 calculated before any optional percentile filter of the hourly means.
 
-Live checks on 2026-12-14 confirmed 48 hours of Quito CO from the
-maintainer's Windows RStudio session and all five UDA pollutants, each with
-168 hourly rows, from GitHub.
+## Plots with openair
+
+Time series, wind roses and pollution roses can be generated with
+[openair](https://openair-project.github.io/openair/).
+The examples below are based on the same station and dates for all Quito
+variables.
+
+```r
+# Run once if openair has not been installed
+install.packages("openair")
+library(openair)
+```
+
+### Prepare the Quito observations
+
+The `co` object from the Quito example is reused. Only the two wind variables
+are downloaded here. Records are joined by `date`, so missing hours can be
+preserved without shifting the alignment of the observations.
+
+```r
+vel <- extraer_Quito_variable(
+  "VEL", "2024-01-01", "2024-01-31",
+  percentil_limite = NULL, tz = "America/Guayaquil"
+)
+dir <- extraer_Quito_variable(
+  "DIR", "2024-01-01", "2024-01-31",
+  percentil_limite = NULL, tz = "America/Guayaquil"
+)
+
+# Downloaded station columns must be available before plotting
+stopifnot(all(vapply(
+  list(co, vel, dir),
+  function(x) nrow(x) > 0L && "Belisario" %in% names(x),
+  logical(1)
+)))
+
+quito_openair <- merge(
+  data.frame(date = co$date, co = co$Belisario),
+  data.frame(date = vel$date, ws = vel$Belisario),
+  by = "date", all = TRUE
+)
+quito_openair <- merge(
+  quito_openair,
+  data.frame(date = dir$date, wd = dir$Belisario),
+  by = "date", all = TRUE
+)
+```
+
+The expected openair names `date`, `ws` and `wd` are used. In this example,
+wind direction is interpreted in degrees. No unit conversion is applied.
+Quito axes and legends are labelled "source units" when no unit row is
+supplied in the archives. For directional analysis, the percentile screen
+is disabled for the wind variables so that compass directions and strong
+winds are retained. Physical checks are still applied.
+
+### Time series
+
+Separate panels and independent vertical scales are used for CO and wind
+speed. The figure at the top of this page is produced by this call.
+
+```r
+timePlot(
+  quito_openair, pollutant = c("co", "ws"),
+  group = FALSE, scales = "free_y",
+  cols = c("#167D8D", "#D97A3A"),
+  name.pol = c("CO", "Wind speed"),
+  ylab = "Source units", xlab = "Local time (UTC-05)",
+  title = "Quito | Belisario | January 2024"
+)
+```
+
+### Wind and pollution roses
+
+The distribution of wind direction and speed is shown by the wind rose.
+CO observations are grouped by wind direction in the pollution rose.
+Only concurrent, finite observations are used for each plot.
+
+```r
+wind_data <- subset(
+  quito_openair, is.finite(ws) & is.finite(wd) & wd >= 0 & wd <= 360
+)
+pollution_data <- subset(wind_data, is.finite(co))
+stopifnot(nrow(wind_data) > 0L, nrow(pollution_data) > 0L)
+
+windRose(
+  wind_data, ws = "ws", wd = "wd", ws.int = 1,
+  angle = 30, paddle = FALSE, cols = "viridis",
+  key.title = "Wind speed (source units)",
+  title = "Belisario | Wind rose"
+)
+
+pollutionRose(
+  pollution_data, pollutant = "co", ws = "ws", wd = "wd",
+  angle = 30, cols = "viridis",
+  key.title = "CO (source units)",
+  title = "Belisario | CO pollution rose"
+)
+```
+
+| Wind rose | CO pollution rose |
+| --- | --- |
+| ![Belisario wind rose, January 2024](man/figures/quito-wind-rose.png) | ![Belisario CO pollution rose, January 2024](man/figures/quito-pollution-rose.png) |
+
+*Source: Secretaría de Ambiente / REMMAQ, Belisario, January 2024.
+The frequency of observations is represented by the radial scale.*
+
+### Cuenca UDA time series
+
+The `pm25` object from the Cuenca example is reused. Wind data are not
+provided by this UDA service, so only a concentration time series is shown.
+
+```r
+stopifnot(nrow(pm25) > 0L, "UDA" %in% names(pm25))
+cuenca_openair <- data.frame(date = pm25$date, pm25 = pm25$UDA)
+
+timePlot(
+  cuenca_openair, pollutant = "pm25", cols = "#167D8D",
+  ylab = "PM2.5 (ug/m3)", xlab = "Local time (UTC-05)",
+  title = "Cuenca | Universidad del Azuay | 1-7 January 2025"
+)
+```
+
+![Hourly PM2.5 at the Universidad del Azuay station in Cuenca](man/figures/cuenca-pm25-series.png)
+
+*Source: IERSE–Universidad del Azuay. Hourly means are shown with the
+default 75% valid-minute requirement and P99.9 screen. Gaps are preserved.*
+
+The figures can be reproduced with
+[`dev/render-readme-figures.R`](dev/render-readme-figures.R).
+The original monitoring providers, AirEcuador and openair should be cited
+when these graphics are used. Software references can be retrieved with
+`citation("AirEcuador")` and `citation("openair")`.
 
 ## Station maps
 
@@ -159,6 +300,20 @@ concentrations when ppm or ppb have been reported. No mass-to-volume or
 temperature/pressure conversion is performed by the package.
 
 ## Quality filters and unavailable services
+
+`percentil_limite` is optional in all four extractors. The default can be
+used without writing the argument in the call. A different threshold can
+be selected or the percentile screen can be disabled for a documented
+analytical purpose.
+
+| Argument supplied | Percentile screening |
+| --- | --- |
+| Omitted | P99.9 is applied (`0.999`) |
+| `percentil_limite = 0.995` | P99.5 is applied |
+| `percentil_limite = NULL` | Percentile screening is disabled; physical checks are retained |
+
+The selected setting and requested dates should be reported when results
+are published. High observations are not necessarily measurement errors.
 
 The maintainer's filtering policy is applied to Quito and Cuenca: physical
 and measurement-domain checks first, then P99.9 separately for each station
