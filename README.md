@@ -1,12 +1,11 @@
 # AirEcuador
 
 AirEcuador imports air quality and meteorological observations from Quito
-and Cuenca, Ecuador, into R.
+and air pollutant observations from the Universidad del Azuay station in
+Cuenca, Ecuador, into R.
 
-Version 0.3.1 updates the Quito reader and Cuenca UDA support, station maps
-and quality-control summaries. Experimental CAIRE connectors are included
-for the three EMOV stations and meteorological queries. Their current live
-availability remains under verification.
+Version 0.3.1 provides Quito imports, Cuenca UDA pollutant observations,
+station maps and per-series quality-control summaries.
 
 ## Installation
 
@@ -31,8 +30,6 @@ been installed.
 | --- | --- | --- | --- |
 | Quito | [Secretaria de Ambiente](https://datosambiente.quito.gob.ec/); stations reported in each archive | CO, NO2, O3, PM10, PM2.5, SO2, LLU, DIR, HUM, IUV, PRE, RS, TMP, VEL | Original hourly observations |
 | Cuenca | [IERSE, Universidad del Azuay](https://ierse.uazuay.edu.ec/aire/); UDA station | CO, NO2, O3, PM2.5, SO2 | Original timestamps or hourly means |
-| Cuenca | Experimental [EMOV CAIRE](https://caire.emov.gob.ec/datosAutomaticas) connectors, MUN, CCA and EIE stations | CO, NO2, PM10, PM2.5, SO2 | Hourly queries, live availability under verification |
-| Cuenca | Experimental [EMOV CAIRE meteorology](https://caire.emov.gob.ec/datosMete) connector | RS, LLU, VEL, DIR | Hourly queries, live availability under verification |
 
 The municipal air-quality catalogue links to the IERSE service for
 Universidad del Azuay. [Municipal catalogue](https://cuencaendatos.cuenca.gob.ec/dataset/calidad-del-aire).
@@ -94,70 +91,27 @@ minutes are required by the default threshold. Insufficiently covered and
 missing hours are returned as `NA`. No values are interpolated. Coverage is
 calculated before any optional percentile filter of the hourly means.
 
-## Experimental Cuenca EMOV connectors
-
-```r
-pm25_caire <- extraer_Cuenca_variable(
-  "PM2.5", "2026-11-09", "2026-11-10", fuente = "CAIRE"
-)
-head(pm25_caire)  # date, MUN, CCA, EIE
-
-control_sur <- extraer_Cuenca_estacion("EIE", "2026-11-04", "2026-11-09")
-attr(control_sur, "unidades")
-attr(control_sur, "control_calidad")
-
-met_centro <- extraer_Cuenca_estacion("MUN", "2026-11-09", "2026-11-10",
-                                     tipo = "meteo")
-attr(met_centro, "unidades")
-```
-
-CAIRE supplies hourly observations. The reader aligns stations at the
-returned timestamps, fills gaps with `NA`, and reports source units.
-The station reader includes the variables returned for that station and period.
-During a November 2026 validation, the portal returned PM2.5 for MUN and
-CCA and returned CO and SO2 for EIE.
-
-The meteorology reader uses `RS` for global radiation, `LLU` for precipitation,
-`VEL` for wind speed and `DIR` for wind direction. The CAIRE portal capture
-identified these parameters for MUN. The provider determines the coverage
-for each station and date.
-
-The live checks on 2026-12-14 confirmed 48 hours of Quito CO from the
+Live checks on 2026-12-14 confirmed 48 hours of Quito CO from the
 maintainer's Windows RStudio session and all five UDA pollutants, each with
-168 hourly rows, from GitHub. CAIRE air-quality and meteorological requests
-timed out from GitHub after 180 seconds. The maintainer's meteorological
-request also timed out. Current CAIRE availability remains under verification.
+168 hourly rows, from GitHub.
 
 ## Station maps
 
 ```r
-mapa_estaciones()                  # Quito, retained default
+mapa_estaciones()                  # Quito, default
 mapa_estaciones(ciudad = "Quito")
-mapa_estaciones(ciudad = "Cuenca")
+mapa_estaciones(ciudad = "Cuenca")  # Universidad del Azuay
 ```
 
-The Cuenca map retains UDA alongside the three EMOV-CAIRE sites:
-
-| Code | Displayed site | Data download through AirEcuador |
-| --- | --- | --- |
-| MUN | Centro Historico / Municipio | CAIRE |
-| CCA | Sector Parque Industrial / Colegio Carlos Arizaga | CAIRE |
-| EIE | Sector Control Sur / Escuela Ignacio Escandon | CAIRE |
-| UDA | Universidad del Azuay / IERSE | IERSE |
-
-The three EMOV sites use reference coordinates attributed to EMOV (2013)
-in Table I of [Abad and Mejia (2017)](https://www.researchgate.net/publication/336209902).
-Verification of the locations for 2024--2025 is pending; the coordinate
-source and date appear in the popups. UDA's reference location comes from the
-geographic metadata of its portal. The map popups identify each provider.
+The Quito map contains nine station reference locations. The Cuenca map
+shows UDA at the reference location published in the IERSE portal's
+geographic metadata. Popups identify the provider and source.
 [IERSE air-quality portal](https://ierse.uazuay.edu.ec/aire/).
 
 ## Time and units
 
 The UDA reader interprets the displayed times as Ecuadorian local time
-(`America/Guayaquil`) by default. The CAIRE reader uses Cuenca local time
-for request dates and source timestamps. Its `tz` argument controls how the
-returned timestamps are displayed.
+(`America/Guayaquil`) by default. The `tz` argument controls this interpretation.
 
 For compatibility, the old Quito default `tz = "UTC"` is retained. In version
 0.2.0, Excel wall-clock values were labelled as UTC without conversion from
@@ -207,9 +161,8 @@ or instrument-specific validation. Celsius and kelvin interpretation follows
 the [SI temperature scale](https://www.nist.gov/pml/owm/si-units-temperature).
 
 For UDA, the reader checks original observations before calculating minute
-and hourly averages and counting valid minutes. For CAIRE, the reader
-checks the provider's hourly observations. Both readers calculate one
-percentile threshold for each series after combining all chunks.
+and hourly averages and counting valid minutes. The percentile threshold
+for each series is calculated after combining all download chunks.
 
 The applied bounds, counts and threshold are available for review:
 
@@ -221,8 +174,7 @@ attr(pm25, "control_calidad")
 Each record identifies its station, variable, unit, stage and resolution,
 with input counts, missing/non-numeric/nonfinite values, physical exclusions,
 the percentile threshold, percentile exclusions and remaining valid values.
-UDA reports original and output stages separately. CAIRE reports the hourly
-output stage. `percentil_limite = NULL` disables the percentile screen while
+UDA reports original and output stages separately. `percentil_limite = NULL` disables the percentile screen while
 retaining physical checks.
 
 Network failures and changed source formats are reported through messages and

@@ -9,8 +9,10 @@ for (variable in c("CO", "NO2", "O3", "PM2.5", "SO2")) {
   cat(variable, ": ", nrow(x), " hours; unit = ", attr(x, "unidades")[["UDA"]],
       "; valid hours = ", sum(!is.na(x$UDA)), "\n", sep = "")
 }
-q <- extraer_Quito_variable("CO", "2024-01-01", "2024-01-01",
-                            percentil_limite = NULL,
-                            tz = "America/Guayaquil")
-stopifnot(nrow(q) == 24L)
-cat("Quito: ", nrow(q), " hourly rows\n", sep = "")
+if (!"--uda-only" %in% commandArgs(trailingOnly = TRUE)) {
+  q <- extraer_Quito_variable("CO", "2024-01-01", "2024-01-01",
+                              percentil_limite = NULL,
+                              tz = "America/Guayaquil")
+  stopifnot(nrow(q) == 24L)
+  cat("Quito: ", nrow(q), " hourly rows\n", sep = "")
+}

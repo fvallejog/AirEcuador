@@ -7,23 +7,11 @@
 #' @param ciudad A single city name: `"Quito"` (the default) or `"Cuenca"`.
 #'   Case and surrounding whitespace are ignored.
 #' @details The nine Quito locations are retained from AirEcuador 0.2.0.
-#'   Cuenca shows the IERSE/UDA station and three EMOV-CAIRE sites: Centro
-#'   Historico (MUN), Sector Parque Industrial (CCA) and Sector Control Sur
-#'   (EIE). The EMOV reference
-#'   coordinates are attributed to EMOV (2013) in Table I of Abad and
-#'   Mejia (2017); verification of their locations for 2024--2025 is pending.
-#'   UDA's reference location is taken from the IERSE air-quality page's
-#'   geographic metadata; the precise instrument position is not verified.
-#'   Sources and location limitations are displayed in the Cuenca popups.
-#'
-#'   For EMOV observations, use [extraer_Cuenca_variable()] with
-#'   `fuente = "CAIRE"` or [extraer_Cuenca_estacion()] with the station code.
-#'   Data availability depends on the provider, variable and dates.
-#' @references Abad, L. and Mejia, D. (2017). Estimacion de la concentracion
-#'   de material particulado menor a 10 micras a traves de sensores remotos
-#'   en el area urbana de la ciudad de Cuenca, Table I.
-#'   <https://www.researchgate.net/publication/336209902>.
-#'   IERSE/UDA air-quality portal: <https://ierse.uazuay.edu.ec/aire/>.
+#'   Cuenca shows the IERSE/UDA station. Its reference location comes from
+#'   the geographic metadata of the IERSE air-quality portal. The popup
+#'   identifies the provider and coordinate source.
+#' @references IERSE/UDA air-quality portal
+#'   <https://ierse.uazuay.edu.ec/aire/>.
 #' @return A `leaflet` HTML widget. Map tiles are downloaded by the browser
 #'   when the widget is displayed.
 #' @examples
@@ -38,15 +26,8 @@ mapa_estaciones <- function(ciudad = "Quito") {
     stop("The optional package 'leaflet' must be installed to display the map.",
          call. = FALSE)
   }
-  nota <- ifelse(
-    is.na(estaciones$anio_coordenadas),
-    "Ubicaciones heredadas del paquete; operacion actual sin verificar.",
-    paste0("Coordenadas de referencia: EMOV ", estaciones$anio_coordenadas,
-           ".<br>Ubicacion 2024-2025 pendiente de verificar.",
-           "<br>Datos horarios de CAIRE seg\u00fan variable y periodo.",
-           "<br><a href=\"", estaciones$fuente_coordenadas,
-           "\" target=\"_blank\" rel=\"noopener noreferrer\">",
-           "Fuente de coordenadas (Tabla I)</a>"))
+  nota <- rep("Ubicaciones heredadas del paquete; operacion actual sin verificar.",
+               nrow(estaciones))
   es_uda <- estaciones$codigo == "UDA"
   if (any(es_uda)) {
     nota[es_uda] <- paste0(
@@ -93,20 +74,6 @@ mapa_estaciones <- function(ciudad = "Quito") {
     descarga_implementada = TRUE,
     stringsAsFactors = FALSE
   )
-  cuenca <- data.frame(
-    ciudad = "Cuenca", red = "EMOV - CAIRE",
-    codigo = .catalogo_caire$codigo,
-    nombre = .catalogo_caire$nombre,
-    longitud = c(-79.003000, -78.980024, -79.034047),
-    latitud = c(-2.897001, -2.880532, -2.916303),
-    anio_coordenadas = 2013L,
-    fuente_coordenadas = paste0(
-      "https://www.researchgate.net/publication/336209902_",
-      "EJE_07-07_Estimacion_de_la_concentracion_de_material_particulado_",
-      "menor_a_10_micras_a_traves_de_sensores_remotos_en_el_area_urbana_",
-      "de_la_ciudad_de_Cuenca"),
-    descarga_implementada = TRUE,
-    stringsAsFactors = FALSE)
   uda <- data.frame(
     ciudad = "Cuenca", red = "IERSE - Universidad del Azuay",
     codigo = "UDA", nombre = "Universidad del Azuay",
@@ -114,7 +81,7 @@ mapa_estaciones <- function(ciudad = "Quito") {
     anio_coordenadas = NA_integer_,
     fuente_coordenadas = "https://ierse.uazuay.edu.ec/aire/",
     descarga_implementada = TRUE, stringsAsFactors = FALSE)
-  rbind(quito, cuenca, uda)
+  rbind(quito, uda)
 }
 
 .estaciones_mapa <- function(ciudad = "Quito") {

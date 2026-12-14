@@ -1,4 +1,9 @@
-# Cuenca scope for maintainer review
+# Deferred CAIRE development
+
+For version 0.3.1, the maintainer selected Quito and the Cuenca UDA station.
+CAIRE connectors, certificates, examples and production checks are deferred
+following the provider timeouts observed on 2026-12-14. The investigation
+below is retained for later development and is excluded from the R package.
 
 The requested EMOV-CAIRE coverage comprises the three sites below. IERSE
 supplies the observations for the fourth Cuenca station, UDA.

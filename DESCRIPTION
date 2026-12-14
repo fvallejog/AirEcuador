@@ -6,10 +6,8 @@ Authors@R: person("Fidel", "Vallejo", email = "fidel.vallejo@unach.edu.ec", role
 Description: Import air quality and meteorological observations from Quito's
     Environment Secretariat <https://datosambiente.quito.gob.ec/> and air
     pollutant observations from Cuenca's Universidad del Azuay station through
-    IERSE <https://ierse.uazuay.edu.ec/aire/>. Experimental connectors query
-    the EMOV CAIRE network <https://caire.emov.gob.ec/datosAutomaticas>.
-    Station names, missing
-    values, date intervals and optional
+    IERSE <https://ierse.uazuay.edu.ec/aire/>. Station names, missing values,
+    date intervals and optional
     percentile filters are handled consistently. Minute observations from
     Cuenca can be aggregated to hourly means with an explicit completeness
     requirement. Reference monitoring station locations in Quito and Cuenca
@@ -24,7 +22,6 @@ RoxygenNote: 7.3.2
 Imports:
     archive,
     httr,
-    jsonlite,
     readxl
 Suggests:
     leaflet,
