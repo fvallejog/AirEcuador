@@ -8,11 +8,18 @@ The validated AirEcuador_0.3.1.tar.gz was uploaded and submitted through the
 CRAN web form on 2026-12-14 (America/Santiago). The portal assigned upload
 identifier **366637** and reached **Step 3 (Confirmation)**.
 
-The portal reported that a confirmation email had been sent to the maintainer,
-Fidel Vallejo <fidel.vallejo@unach.edu.ec>. **Maintainer email confirmation is
-pending.** The portal explicitly states that the submission is not complete
-until that link has been followed; the package will then be passed to CRAN
-for review. Acceptance or publication has not been granted.
+At the end of the initial upload, the portal reported that an email had been
+sent to the maintainer and that email confirmation was pending. That was the
+portal state observed at upload time; email confirmation has not been
+independently checked here.
+
+**The exact uploaded 0.3.1 archive was independently verified in CRAN's
+pretest queue** on 2026-12-14 (America/Guayaquil):
+<https://cran.r-project.org/incoming/pretest/AirEcuador_0.3.1.tar.gz>.
+The file returned HTTP 200, contained 438419 bytes and matched the SHA-256
+checksum of the validated source archive listed below. This verifies the
+archive's presence in the queue. Acceptance or publication has not been
+granted.
 
 The uploaded archive is the exact source package retained by the successful
 CRAN-source workflow:
