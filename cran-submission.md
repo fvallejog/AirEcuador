@@ -1,8 +1,31 @@
-# AirEcuador 0.3.1 submission preparation
+# AirEcuador 0.3.1 submission
 
 Maintainer: Fidel Vallejo <fidel.vallejo@unach.edu.ec>
 
-## Current candidate
+## Current status
+
+The validated AirEcuador_0.3.1.tar.gz was uploaded and submitted through the
+CRAN web form on 2026-12-14 (America/Santiago). The portal assigned upload
+identifier **366637** and reached **Step 3 (Confirmation)**.
+
+The portal reported that a confirmation email had been sent to the maintainer,
+Fidel Vallejo <fidel.vallejo@unach.edu.ec>. **Maintainer email confirmation is
+pending.** The portal explicitly states that the submission is not complete
+until that link has been followed; the package will then be passed to CRAN
+for review. Acceptance or publication has not been granted.
+
+The uploaded archive is the exact source package retained by the successful
+CRAN-source workflow:
+
+- Archive: AirEcuador_0.3.1.tar.gz.
+- SHA-256: 43fa689b11690dc9c420e9ffb85807bb96e7e3faed507b998326390d694601aa.
+- Source commit: d1e708a792e16d4d07712d929d68b33f9156ffa1.
+- Source validation: <https://github.com/fvallejog/AirEcuador/actions/runs/49446416076>.
+- Artifact: AirEcuador-CRAN-source (ID 16835214581).
+- R 4.6.2 check result: 0 errors, 0 warnings and one NOTE (New submission).
+- Linux, Windows, macOS and R-devel checks: <https://github.com/fvallejog/AirEcuador/actions/runs/49446416098>.
+
+## Submitted candidate
 
 Version 0.3.1 covers Quito and the IERSE–Universidad del Azuay station in
 Cuenca. CAIRE and Ambato are excluded. The GitHub homepage includes source
@@ -15,9 +38,9 @@ current R-release. Its AirEcuador-CRAN-source artifact retains the tarball,
 check results, VALIDATION.txt and SHA256SUMS. The current candidate's check
 results must be reviewed from its own workflow run.
 
-No new 0.3.1 archive has been submitted to CRAN as part of this preparation.
-The web submission and subsequent maintainer email confirmation are separate
-from commits to GitHub and from the automated package checks.
+The web submission and maintainer email confirmation are separate from
+commits to GitHub and from automated package checks. This record does not
+alter the uploaded archive.
 
 ## Earlier 0.3.0 upload
 
