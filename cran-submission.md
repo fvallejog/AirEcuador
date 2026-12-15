@@ -2,7 +2,7 @@
 
 Maintainer: Fidel Vallejo <fidel.vallejo@unach.edu.ec>
 
-## 0.3.2 resubmission candidate
+## 0.3.2 resubmission status
 
 Version 0.3.2 addresses the two README link issues raised in the 0.3.1
 review. The supplementary municipal catalogue hyperlink is removed, while
@@ -15,7 +15,26 @@ workflow now checks URLs and file URIs explicitly on the built tarball,
 then runs R CMD check --as-cran. The exact archive and validation reports
 are retained together in its artifact.
 
-No 0.3.2 archive has been submitted as part of this correction preparation.
+The exact validated AirEcuador_0.3.2.tar.gz was uploaded and submitted through
+the CRAN web form on 2026-12-15 (America/Guayaquil), with upload identifier
+**366677**. The optional comment explains both documentation corrections
+requested in the 0.3.1 review.
+
+The portal reached **Step 3 (Confirmation)** and reported that a confirmation
+email had been sent to Fidel Vallejo <fidel.vallejo@unach.edu.ec>.
+**Maintainer email confirmation is pending.** CRAN states that submission
+is not complete until that email link is followed. Acceptance or publication
+has not been granted.
+
+- Uploaded archive: AirEcuador_0.3.2.tar.gz.
+- SHA-256: 615030ef07a70fa7a9819a0be406b061d5482c07317b537721381a78c7763cfe.
+- Source commit: c1cb287940a7a05d5884ee9684303aa44cf603ec.
+- Exact source validation: <https://github.com/fvallejog/AirEcuador/actions/runs/49526591833>.
+- Validation artifact: AirEcuador-CRAN-source (ID 16872620407).
+- R 4.6.2: 0 errors, 0 warnings and one NOTE (New submission).
+- URL and file URI checks passed with urlchecker 2.0.0.
+- Linux, Windows, macOS and R-devel checks: <https://github.com/fvallejog/AirEcuador/actions/runs/49526591924>.
+- All five UDA pollutant downloads passed: <https://github.com/fvallejog/AirEcuador/actions/runs/49526592095>.
 
 ## 0.3.1 review history
 
