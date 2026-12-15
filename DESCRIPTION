@@ -1,7 +1,7 @@
 Package: AirEcuador
 Type: Package
 Title: Import Air Quality and Meteorological Data from Ecuador
-Version: 0.3.1
+Version: 0.3.2
 Authors@R: person("Fidel", "Vallejo", email = "fidel.vallejo@unach.edu.ec", role = c("aut", "cre"))
 Description: Import air quality and meteorological observations from Quito's
     Environment Secretariat <https://datosambiente.quito.gob.ec/> and air

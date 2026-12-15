@@ -27,7 +27,9 @@ jobs:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: |
+            any::rcmdcheck
+            any::urlchecker
           needs: check
       - name: Build and check the exact submission tarball
         shell: Rscript {0}
@@ -36,6 +38,11 @@ jobs:
           dir.create(out, recursive = TRUE, showWarnings = FALSE)
           tarball <- pkgbuild::build(".", dest_path = out,
                                      args = "--no-manual")
+          urlchecker::url_check(tarball, progress = FALSE, fail = TRUE)
+          writeLines(
+            paste("URL and file URI checks passed with urlchecker",
+                  packageVersion("urlchecker")),
+            file.path(out, "URL-CHECK.txt"))
           result <- rcmdcheck::rcmdcheck(
             tarball,
             args = c("--as-cran", "--no-manual"),

@@ -4,7 +4,7 @@ AirEcuador imports air quality and meteorological observations from Quito
 and air pollutant observations from the Universidad del Azuay station in
 Cuenca, Ecuador, into R.
 
-**Version 0.3.1 · Last updated 2026-12-14**
+**Version 0.3.2 · Last updated 2026-12-15**
 
 [Installation](#installation) · [Quito](#quito) ·
 [Cuenca UDA](#cuenca-ierse-station) · [Plots with openair](#plots-with-openair) ·
@@ -65,9 +65,6 @@ been installed.
 | --- | --- | --- | --- |
 | Quito | [Secretaría de Ambiente / REMMAQ](https://datosambiente.quito.gob.ec/); stations reported in each archive | CO, NO2, O3, PM10, PM2.5, SO2, LLU, DIR, HUM, IUV, PRE, RS, TMP, VEL | Original hourly observations |
 | Cuenca | [IERSE, Universidad del Azuay](https://ierse.uazuay.edu.ec/aire/); UDA station | CO, NO2, O3, PM2.5, SO2 | Original timestamps or hourly means |
-
-The municipal air-quality catalogue links to the IERSE service for
-Universidad del Azuay. [Municipal catalogue](https://cuencaendatos.cuenca.gob.ec/dataset/calidad-del-aire).
 
 Observations are retrieved on request. No historical monitoring database is
 redistributed with the package. Data rights, quality control and revisions
@@ -259,7 +256,7 @@ timePlot(
 default 75% valid-minute requirement and P99.9 screen. Gaps are preserved.*
 
 The figures can be reproduced with
-[`dev/render-readme-figures.R`](dev/render-readme-figures.R).
+[`dev/render-readme-figures.R`](https://github.com/fvallejog/AirEcuador/blob/main/dev/render-readme-figures.R).
 The original monitoring providers, AirEcuador and openair should be cited
 when these graphics are used. Software references can be retrieved with
 `citation("AirEcuador")` and `citation("openair")`.
@@ -378,7 +375,7 @@ Separate live checks can be run explicitly by the maintainer:
 ```sh
 Rscript dev/validate-downloads.R
 R CMD build .
-R CMD check --as-cran AirEcuador_0.3.1.tar.gz
+R CMD check --as-cran AirEcuador_0.3.2.tar.gz
 ```
 
 Checks on Linux, Windows, macOS and R-devel are configured in GitHub Actions.

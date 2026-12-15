@@ -1,17 +1,31 @@
 ## Submission
 
-AirEcuador 0.3.1 is prepared for its first publication on CRAN.
-An earlier 0.3.0 archive was uploaded on 2026-10-28, but the submission was
-put on hold before maintainer email confirmation. This candidate supersedes
-that earlier preparation.
+AirEcuador 0.3.2 is prepared for resubmission following the review of
+version 0.3.1.
+
+## Response to the requested corrections
+
+1. The supplementary municipal catalogue hyperlink that timed out during
+   checking has been removed from README.md. Source attribution and access
+   to Cuenca observations are retained through the direct IERSE–Universidad
+   del Azuay portal. The municipal catalogue is not used for data extraction.
+2. The relative README link to dev/render-readme-figures.R has been replaced
+   by its absolute GitHub URL. The script remains a development resource,
+   while the link can now be followed from the source package where dev/
+   is excluded.
+
+The version is increased to distinguish the corrected archive. Extraction,
+quality-control logic and monitoring-station coverage are unchanged.
 
 ## Verification
 
 Package checks are run on GitHub-hosted Linux (R-release and R-devel),
 Windows (R-release) and macOS (R-release). A separate CRAN-source workflow
 builds the submission tarball with current R-release and checks that exact
-archive using --as-cran --no-manual. The source archive, check log,
-validation summary and SHA-256 checksum are retained together as an artifact.
+archive using --as-cran --no-manual. URLs and file URIs in that exact tarball
+are also checked explicitly with urlchecker. The source archive, URL-check
+report, check log, validation summary and SHA-256 checksum are retained
+together as an artifact.
 The expected New submission NOTE applies to this first CRAN publication.
 
 ## External sources and examples

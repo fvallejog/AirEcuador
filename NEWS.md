@@ -1,3 +1,11 @@
+# AirEcuador 0.3.2
+
+* The supplementary municipal catalogue link is removed from the README.
+  Cuenca source attribution is retained through the direct IERSE portal.
+* The README figure-rendering script is linked through its absolute GitHub
+  URL so that it remains accessible from the CRAN source distribution.
+* URL validation is added to the exact-source-package check workflow.
+
 # AirEcuador 0.3.1
 
 * Quito downloads allow up to ten minutes per transfer and retry once after

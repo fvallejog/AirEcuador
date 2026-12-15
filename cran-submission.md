@@ -1,8 +1,26 @@
-# AirEcuador 0.3.1 submission
+# AirEcuador CRAN submissions
 
 Maintainer: Fidel Vallejo <fidel.vallejo@unach.edu.ec>
 
-## Current status
+## 0.3.2 resubmission candidate
+
+Version 0.3.2 addresses the two README link issues raised in the 0.3.1
+review. The supplementary municipal catalogue hyperlink is removed, while
+the direct IERSE source attribution is retained. The figure-rendering script
+is linked by its absolute GitHub URL so that it can be reached from the
+source distribution, where dev/ is excluded.
+
+Extraction and filtering functions are unchanged. The source-package
+workflow now checks URLs and file URIs explicitly on the built tarball,
+then runs R CMD check --as-cran. The exact archive and validation reports
+are retained together in its artifact.
+
+No 0.3.2 archive has been submitted as part of this correction preparation.
+
+## 0.3.1 review history
+
+On 2026-12-15, CRAN requested corrections to the two README links described
+above and a resubmission. Acceptance or publication was not reported.
 
 The validated AirEcuador_0.3.1.tar.gz was uploaded and submitted through the
 CRAN web form on 2026-12-14 (America/Santiago). The portal assigned upload
