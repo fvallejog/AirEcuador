@@ -1,47 +1,38 @@
-# AirEcuador 0.3.0 submission
+# AirEcuador 0.3.1 submission preparation
 
 Maintainer: Fidel Vallejo <fidel.vallejo@unach.edu.ec>
 
-## Current status
+## Current candidate
 
-The checked source archive was uploaded and submitted through the CRAN web
-form on 2026-10-28 (upload identifier 360569). The portal reached Step 3
-(Confirmation) and reported that a confirmation email had been sent to the
-maintainer.
+Version 0.3.1 covers Quito and the IERSE–Universidad del Azuay station in
+Cuenca. CAIRE and Ambato are excluded. The GitHub homepage includes source
+acknowledgements, reproducible openair examples and derived figures.
+Missing Quito unit metadata remain explicitly represented by NA; a display
+of those unavailable units is omitted from the introductory example.
 
-**Submission on hold: do not confirm or resubmit.** On 2026-10-28 the
-maintainer confirmed that the email link had not been accepted and requested
-review of the Cuenca stations before proceeding. Changes to GitHub do not
-modify the already uploaded 0.3.0 archive. Development version 0.3.0.9000
-is separate and has not been submitted to CRAN.
+The CRAN-source workflow builds and checks the exact source archive with
+current R-release. Its AirEcuador-CRAN-source artifact retains the tarball,
+check results, VALIDATION.txt and SHA256SUMS. The current candidate's check
+results must be reviewed from its own workflow run.
 
-**Maintainer email confirmation is pending.** The portal states that the
-submission is not complete until the maintainer follows the link in that
-email. After confirmation the package will be passed to CRAN for review.
-Acceptance or publication has not been granted.
+No new 0.3.1 archive has been submitted to CRAN as part of this preparation.
+The web submission and subsequent maintainer email confirmation are separate
+from commits to GitHub and from the automated package checks.
 
-The reviewed changes were merged into main through pull request #1:
-<https://github.com/fvallejog/AirEcuador/pull/1>.
-Merge commit: 55532a0d55a0656965de9487b62eac19ab7063ea.
+## Earlier 0.3.0 upload
 
-## Validation and submitted archive
+An archive was uploaded through the CRAN form on 2026-10-28 (upload
+identifier 360569). The portal reached Step 3 and reported that a confirmation
+email had been sent. The maintainer then requested a hold before accepting
+that email link while Cuenca coverage was reviewed. Acceptance or
+publication was not recorded. GitHub changes do not alter that old archive.
 
-The maintainer confirmed successful download and processing from Windows
-RStudio on 2026-10-28 using AirEcuador 0.3.0: 48 rows and nine columns were
-returned for Quito CO observations from 2024-01-01 through 2024-01-02, with
-timestamps from 00:00 on the first day through 23:00 on the second day.
+The earlier archive and validation record were:
 
-All package checks at commit 4106c0f57ad05ee35e5317710ba11343c96027c7 passed on
-Linux R-release, Linux R-devel, Windows R-release and macOS R-release.
-The exact submitted source archive was built with R 4.6.1 and checked using
-`--as-cran --no-manual`: 0 errors, 0 warnings and one NOTE (New submission).
-The package files in the archive were compared with the reviewed checkout.
+- Archive: AirEcuador_0.3.0.tar.gz.
+- SHA-256: 7b3604105f0ca4d074af4b4b361eac057814ae76ac527069668ba92253c1311f.
+- Build/check run: <https://github.com/fvallejog/AirEcuador/actions/runs/40711720676>.
+- Retained artifact: AirEcuador-0.3.0-CRAN-source (ID 12826686283).
 
-- Archive: `AirEcuador_0.3.0.tar.gz`
-- SHA-256: `7b3604105f0ca4d074af4b4b361eac057814ae76ac527069668ba92253c1311f`
-- MD5: `753d4676524473332a18aaac4c841014`
-- Build and check run: <https://github.com/fvallejog/AirEcuador/actions/runs/40711720676>
-- Retained artifact: `AirEcuador-0.3.0-CRAN-source` (ID 12826686283)
-
-No provider data are bundled. Cuenca coverage is limited to the UDA station
-published by IERSE. Ambato is excluded.
+The earlier email link is associated with that 0.3.0 upload and does not
+confirm any later 0.3.1 archive.

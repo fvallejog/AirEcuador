@@ -2,7 +2,7 @@ name: CRAN-source
 
 on:
   push:
-    branches: [feat/cuenca-cran]
+    branches: [main, feat/cuenca-cran]
   workflow_dispatch:
 
 permissions:
@@ -36,16 +36,31 @@ jobs:
           dir.create(out, recursive = TRUE, showWarnings = FALSE)
           tarball <- pkgbuild::build(".", dest_path = out,
                                      args = "--no-manual")
-          rcmdcheck::rcmdcheck(tarball,
-                              args = c("--as-cran", "--no-manual"),
-                              error_on = "warning",
-                              check_dir = file.path(out, "check"))
+          result <- rcmdcheck::rcmdcheck(
+            tarball,
+            args = c("--as-cran", "--no-manual"),
+            error_on = "warning",
+            check_dir = file.path(out, "check"))
           cat("CHECKED-SOURCE:", basename(tarball), "\n")
           print(tools::md5sum(tarball))
+          checksum <- strsplit(
+            system2("sha256sum", shQuote(tarball), stdout = TRUE),
+            "[[:space:]]+")[[1L]][1L]
+          writeLines(
+            paste(checksum, basename(tarball), sep = "  "),
+            file.path(out, "SHA256SUMS"))
+          writeLines(c(
+            paste("Source commit:", Sys.getenv("GITHUB_SHA")),
+            R.version.string,
+            paste("Archive:", basename(tarball)),
+            paste("Errors:", length(result$errors)),
+            paste("Warnings:", length(result$warnings)),
+            paste("Notes:", length(result$notes)),
+            result$notes), file.path(out, "VALIDATION.txt"))
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: AirEcuador-0.3.0-CRAN-source
+          name: AirEcuador-CRAN-source
           path: ${{ runner.temp }}/AirEcuador-CRAN
           if-no-files-found: error
           retention-days: 30

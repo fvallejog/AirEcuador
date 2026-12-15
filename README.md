@@ -81,13 +81,14 @@ co <- extraer_Quito_variable(
   "CO", fecha_inicio = "2024-01-01", fecha_fin = "2024-01-31",
   tz = "America/Guayaquil"
 )
+head(co)
 
 chillos <- extraer_Quito_estacion(
   "Los Chillos", "2024-01-01", "2024-01-07",
   tz = "America/Guayaquil"
 )
 
-attr(co, "unidades")
+head(chillos)
 ```
 
 Original argument names and output column names are retained. All hours of the
